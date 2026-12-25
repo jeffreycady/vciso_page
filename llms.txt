@@ -2,6 +2,8 @@
 
 > vCISO advisory, security consulting and incident response for organizations without a full-time CISO, plus hands-on recovery for older adults who have been hacked or scammed. Jeff Cady, CISSP, JCady LLC, Maricopa County, Arizona; remote, with on-site visits available. Contact: jeff@jcady.org, (520) 223-9878 ext. 800.
 
+My vCISO and security consulting work is on pause, and I'm not taking new clients for it right now.
+
 ## Pages
 
 - [vCISO, consulting and incident response](https://security.jcady.org/): services, retainers, assessments, the office checkup and sample deliverables, contact
