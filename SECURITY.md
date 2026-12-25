@@ -34,7 +34,7 @@ requires physical access.
 ## Privacy by design
 The free tools run in your browser. I do not keep your answers, and your results
 are sent only if you choose to send them. There is no account. What you type
-into a contact form goes to the form service (HubSpot or Formspree) so I can
+into a contact form goes to the form service (Formspree) so I can
 reply. A report showing otherwise is a security issue and I want to hear about it.
 
 ## Safe harbor
