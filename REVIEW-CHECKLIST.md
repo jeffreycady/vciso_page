@@ -1,7 +1,7 @@
 # Review checklist: security.jcady.org
 
-For anyone editing, reviewing or testing this site: Jeff Cady's security consulting site, published by GitHub Pages
-from the `main` branch to security.jcady.org (see `CNAME`). It's static HTML with no build step, no sign-in and no
+For anyone editing, reviewing or testing this site: Jeff Cady's security consulting site, published by Cloudflare
+from the `main` branch to security.jcady.org. It's static HTML with a small build step (`build-site.mjs`), no sign-in and no
 server of its own. The same checklist appears on every pull request (`.github/pull_request_template.md`).
 
 Copyright © 2026 JCady LLC. All rights reserved.
@@ -48,8 +48,8 @@ Copyright © 2026 JCady LLC. All rights reserved.
 
 ## 6. Hosting
 
-- `jcady.org` DNS stays at Hover. Don't move it or change the `CNAME` file without Jeff.
-- After merging, check the live pages once GitHub Pages has published (usually a minute or two).
+- `jcady.org` DNS is in Cloudflare. Don't change it or the `CNAME` file (GitHub Pages is the way back) without Jeff.
+- After merging, check the live pages once Cloudflare has published (usually a minute or two).
 
 ## Who to ask
 
