@@ -23,8 +23,9 @@ uera.jcady.org). Use this as the starting point for any new page.
    the page's own `<style>`.
 
 Each page keeps its own copy of theme.css/theme.js (no shared hosting
-between domains). If you update the theme, copy the updated files into
-every repo that uses them.
+between domains), except security.jcady.org, whose home, cyber insurance and
+older-adult pages load them from www.jcady.org. If you update the theme, copy
+the updated files into every repo that uses them.
 
 ## Design tokens (CSS custom properties)
 

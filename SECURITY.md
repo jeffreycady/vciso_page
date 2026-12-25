@@ -32,9 +32,10 @@ upstream), social engineering, denial-of-service testing, and anything that
 requires physical access.
 
 ## Privacy by design
-This tool runs in your browser. It does not store or transmit your answers,
-and there is no account or backend. A report showing otherwise is a security
-issue and I want to hear about it.
+The free tools run in your browser. I do not keep your answers, and your results
+are sent only if you choose to send them. There is no account. What you type
+into a contact form goes to the form service (HubSpot or Formspree) so I can
+reply. A report showing otherwise is a security issue and I want to hear about it.
 
 ## Safe harbor
 If you act in good faith, stay within scope, avoid accessing or changing other
