@@ -1,133 +1,110 @@
 # security.jcady.org: architecture
 
-UML diagrams for this site, with the overview of every JCady system.
+How this static site works: its pages, and where each form and link sends people.
 
-Generated from docs/uml/diagrams.py in the familysecurityplaybook repository by docs/uml/make.py. Edit the source there, then regenerate.
+Generated from docs/uml/diagrams.py and docs/uml/notes-vciso.md in the familysecurityplaybook repository by docs/uml/make.py. Edit the source there, then regenerate.
 
-## Overview
+## Operations
 
-### System context and deployment
+Checked against the code on December 25, 2026, at commit `44c311f`. Anything the code can't show says "not checked".
 
-*Activity / component diagram.* Every deployed system, who uses it, and the outside services each one calls. Two Cloudflare Workers (five addresses) and one static site.
+### What it is for
 
-```mermaid
-flowchart LR
-  subgraph People
-    FAM["Family or household"]
-    ORG["Organization staff<br/>credit union, church, HOA"]
-    SHOP["Repair shop or MSP tech"]
-    FIRM["Consulting firm user"]
-    PRO["Security professional<br/>(no account)"]
-    JEFF["Jeff, administrator"]
-  end
-  subgraph CF["Cloudflare"]
-    subgraph PG["Worker: playbook-gate"]
-      FAMSITE["familysecurityplaybook.com<br/>family site, builders, /app"]
-      BIZSITE["business.familysecurityplaybook.com<br/>business site, /partner org pages"]
-      ASSETS[("Static assets<br/>public/")]
-      GATE[("KV: GATE")]
-      CRON(["Daily cron 15:17 UTC<br/>five jobs"])
-    end
-    subgraph TK["Worker: jcady-toolkit (MansioSec)"]
-      TKAPP["app.mansiosec.com<br/>toolkit home, tools, /team, /admin"]
-      TKSALES["www.mansiosec.com<br/>sales page, free Incident Timeline"]
-      TKAPEX["mansiosec.com<br/>301 to www"]
-      TKKV[("KV: TOOLKIT")]
-      TKASSETS[("Assets: toolkit/")]
-    end
-    ACCESS["Cloudflare Access<br/>email PIN"]
-  end
-  VCISO["security.jcady.org<br/>static site, GitHub Pages"]
-  STRIPE["Stripe<br/>checkout, subscriptions"]
-  AUTH0["Auth0 jcady.us.auth0.com<br/>logins + MFA"]
-  RESEND["Resend<br/>email"]
-  LULU["Lulu Print API"]
-  HUBSPOT["HubSpot CRM"]
-  GOAT["GoatCounter<br/>page counts"]
-  FORMS["Formspree + HubSpot forms"]
-  FAM --> FAMSITE
-  ORG --> BIZSITE
-  SHOP --> BIZSITE
-  FIRM --> TKAPP
-  PRO --> TKSALES
-  TKAPEX --> TKSALES
-  TKSALES -. sign in .-> TKAPP
-  JEFF --> ACCESS --> FAMSITE
-  JEFF --> TKAPP
-  FAMSITE --- ASSETS
-  BIZSITE --- ASSETS
-  FAMSITE --- GATE
-  BIZSITE --- GATE
-  CRON --> GATE
-  TKAPP --- TKKV
-  TKAPP --- TKASSETS
-  FAMSITE --> STRIPE
-  STRIPE -- signed webhooks --> FAMSITE
-  BIZSITE --> AUTH0
-  TKAPP --> AUTH0
-  TKAPP -. fallback .-> ACCESS
-  FAMSITE --> RESEND
-  FAMSITE --> LULU
-  LULU -- webhooks --> FAMSITE
-  FAMSITE --> HUBSPOT
-  ASSETS -.-> GOAT
-  VCISO --> FORMS
-  VCISO -. links .-> FAMSITE
-  VCISO -. links .-> BIZSITE
-  FAMSITE -. "Also from JCady LLC" .-> TKSALES
-  TKSALES -. "Family Security Playbook" .-> FAMSITE
-```
+The public site of Jeff Cady Security: services, help after a scam, cyber insurance readiness, and five free tools. Since December 25, 2026, it says that no new clients are taken, and the contact forms on the home and cyber insurance pages are gone. `README.md` says how to bring them back.
 
-### Build and deploy pipeline
+### Where it runs
 
-*Activity / component diagram.* How a change reaches production. Nothing is pushed to main directly: every change is a pull request that Jeff merges.
+`https://security.jcady.org`, served by Cloudflare (Worker `security-jcady-org`, static files only) from the `main` branch. It is plain HTML, CSS and a little JavaScript. There is no server code. GitHub Pages still builds the same files as the way back.
 
-```mermaid
-flowchart LR
-  DEV["Change on a branch"] --> PR["Pull request on GitHub"]
-  PR --> TESTS["node test/*.mjs<br/>unit and flow tests"]
-  PR --> REVIEW{"Jeff reviews<br/>and merges"}
-  REVIEW -- merge to main --> BUILD["Cloudflare Workers Builds"]
-  BUILD --> WR["npx wrangler deploy"]
-  WR --> LIVE["Live Worker + assets"]
-  subgraph LB["Local build steps, committed with the change"]
-    BPY["python3 build.py<br/>tool/*.html + engines + carry.js<br/>into src/tool.js, full.js, office.js, recovery.js"]
-    HELP["tool/make_help.py<br/>+ make_help_pdf.mjs<br/>instructions pages and PDFs"]
-    NOW["tool/make_help_now.py<br/>+ make_record_sample.mjs<br/>Something just happened guides, record sample PDF"]
-    TKS["MansioSec: hosted/tools/make_site.py<br/>+ make_timeline_sample.mjs<br/>sales page, timeline and sample into src/site.js"]
-    REL["MansioSec: docs/release.py<br/>VERSION, CHANGELOG, guides"]
-  end
-  DEV -.-> NOW
-  DEV -.-> TKS
-  DEV -.-> REL
-  DEV -.-> BPY
-  DEV -.-> HELP
-  SECRETS[("Secrets set in the Cloudflare dashboard<br/>STRIPE_*, RESEND_API_KEY, ADMIN_KEY,<br/>AUTH0_CLIENT_SECRET, PARTNER_VAULT_KEY,<br/>LULU_*, HUBSPOT_TOKEN, SESSION_KEY")] -.-> LIVE
-  NOTE["Toolkit tests: cd hosted && npm test.<br/>Only main deploys; branch preview builds can show a false red X."] -.- BUILD
-```
+### Repository and privacy
+
+This repository is public, like the site. Nothing private belongs in it.
+
+### Data stored
+
+This site stores nothing. What a visitor sends through a contact form goes from their browser to Formspree and is kept there. The free tools run in the visitor's browser and send results only if the visitor chooses to. How long the form services keep a message was not checked.
+
+### Sign-in and access
+
+None. Every page is open to everyone.
+
+### How it deploys
+
+Merging to `main` runs `node build-site.mjs`, then `npx wrangler deploy`. The build copies only the public files, writes the security headers and stops if a page links to a file that isn't published. A change to documents alone starts no build. A new outside script, form, frame or image source must first be allowed in `build-site.mjs`. There is no automated test; `REVIEW-CHECKLIST.md` lists what to check by hand first.
+
+### Scheduled work
+
+None.
+
+### Outside services
+
+- **Formspree** takes the call-back form on the page for older adults.
+- **Stripe** Payment Links for the services with a set price on that page.
+- **www.mansiosec.com** serves the five free tools, shown in a frame, and the small script that sizes the frame.
+- **www.jcady.org** serves the shared style sheet for the home page, the cyber insurance page and the page for older adults, and a small shared script for the first two.
+- **GoatCounter** counts page views. **Google Fonts** serves the fonts.
+
+### Secrets
+
+None. The form and payment addresses in the pages are public by design.
+
+### Limits and costs
+
+None set in the code.
+
+### Restore and roll back
+
+Everything is in this repository. To undo a change, revert its pull request and merge the revert; Cloudflare publishes the earlier files. Messages already sent live only in the form services.
+
+### Known gaps
+
+- Three pages depend on `www.jcady.org` for their look. The copies of `theme.css` and `theme.js` in this repository are not used by any page.
+- The free tools depend on `www.mansiosec.com`. If it is down, those five pages show an empty frame.
 
 ## security.jcady.org
 
-### security.jcady.org
+### The site and what it connects to
 
-*Activity / component diagram.* A static site with no sign-in. Forms go to Formspree and HubSpot; nothing is processed on JCady's own servers.
+*Activity / component diagram.* A static site with no sign-in and no server of its own. What a visitor chooses to send goes straight from their browser to the service named.
+
+```mermaid
+flowchart LR
+  V["Visitor"] --> SITE["security.jcady.org<br/>static pages on Cloudflare"]
+  SITE -- "call-back form" --> FORMS["Formspree"]
+  SITE -- "Pay buttons" --> ST["Stripe checkout"]
+  SITE -- "free tools shown in a frame" --> MS["www.mansiosec.com"]
+  SITE -. links .-> FSP["familysecurityplaybook.com and its<br/>business site"]
+  SITE -. "page counts" .-> GC["GoatCounter"]
+  SITE -. "shared colors and styles" .-> JC["www.jcady.org"]
+  SITE -. fonts .-> GF["Google Fonts"]
+  FORMS --> JEFF["Jeff"]
+```
+
+### Pages and where each one leads
+
+*Activity / component diagram.* Nine pages and one old address that forwards. The five tool pages (readiness, insurance check, incident timeline, office checkup, office drill) are thin wrappers: each shows a tool from www.mansiosec.com in Jeff Cady Security's name.
 
 ```mermaid
 flowchart LR
   V["Visitor"] --> IDX["index.html<br/>vCISO, consulting, incident response"]
-  V --> ER["er.html<br/>help for older adults after a scam"]
-  V --> INS["insurance.html<br/>cyber insurance readiness"]
-  V --> RC["rc.html<br/>security readiness check"]
-  V --> DEMO["family-security-playbook-demo.html"]
-  IDX --> OCK["Office checkup and sample deliverables"]
-  OCK -. links .-> BCK["business.familysecurityplaybook.com/checkup"]
+  IDX --> ER["er.html<br/>help for older adults after a scam"]
+  IDX --> INS["insurance.html<br/>cyber insurance readiness"]
+  IDX --> TOOLS["tools.html<br/>free security tools"]
+  IDX --> RC
+  IDX --> TL
+  INS --> TOOLS
+  TOOLS --> RC["rc.html<br/>Security Readiness Check"]
+  TOOLS --> IC["insurance-check.html<br/>cyber insurance quick check"]
+  TOOLS --> TL["incident-timeline.html<br/>Incident Timeline"]
+  TOOLS --> OC["office-checkup.html<br/>Small Office Security Checkup"]
+  TOOLS --> OD["office-drill.html<br/>office scam drill"]
+  RC & IC & TL & OC & OD -- "frame, sized by embed.js" --> MS["www.mansiosec.com<br/>the tool itself"]
+  MS -. "only if the visitor chooses to send results" .-> MAILJ["Jeff"]
+  ER -- "call-back form" --> FS["Formspree"]
+  FS --> MAILJ
+  ER -- "Stripe payment links" --> ST["Stripe checkout"]
+  IDX -. link .-> BCK["business.familysecurityplaybook.com/checkup"]
   ER -. "first-hour steps" .-> HN["familysecurityplaybook.com/help-now/"]
   ER & IDX -. "Write down what happened" .-> RECS["familysecurityplaybook.com/help-now/record.html"]
-  IDX -. "free Incident Timeline" .-> MTL["www.mansiosec.com/incident-timeline"]
-  ER & INS -- "Stripe payment links" --> ST["Stripe checkout"]
-  IDX & ER & INS & RC -- contact forms --> FS["Formspree"]
-  IDX & INS & RC -- embedded forms --> HS["HubSpot forms"]
-  DEMO -. links .-> FSP["familysecurityplaybook.com"]
-  FS --> MAILJ["Email to Jeff"]
-  HS --> CRM["HubSpot contacts"]
+  OLD["family-security-playbook-demo.html<br/>old address"] -. "forwards" .-> FSP["familysecurityplaybook.com"]
 ```
