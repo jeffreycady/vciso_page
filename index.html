@@ -145,7 +145,7 @@
   .pb-col .btn{margin-top:auto;}
   @media (max-width:760px){.pb-grid{grid-template-columns:1fr;}}
   /* ---------- HOW IT WORKS ---------- */
-  .how-steps{list-style:none;counter-reset:s;padding:0;margin:18px 0 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .how-steps{list-style:none;counter-reset:s;padding:0;margin:18px 0 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;}
   .how-steps li{counter-increment:s;background:var(--paper-2);border:1px solid var(--line-soft);border-radius:var(--radius-md);padding:18px 18px 16px;font-size:15px;color:var(--ink-soft);}
   .how-steps li::before{content:counter(s,decimal-leading-zero);display:block;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent);margin-bottom:6px;}
   .how-steps b{color:var(--ink);}
@@ -163,6 +163,9 @@
   :root{--radius-sm:8px;--radius-md:12px;--radius-lg:14px;--radius-pill:999px;}
   :where(.tile-grid){border-radius:var(--radius-md);overflow:hidden;} /* tiles and package cards stay square inside it */
   :where(.card,.form-status){border-radius:var(--radius-md);}
+  /* ---------- PAUSE NOTE: work on pause, no new clients ---------- */
+  .pause-note{border-left:4px solid var(--accent);background:rgba(247,242,231,.08);color:var(--cream);padding:16px 20px;margin:32px 0 0;border-radius:var(--radius-sm);font-size:18px;line-height:1.45;max-width:62ch;}
+  .hero .pause-note + .hero-grid{padding-top:56px;}
 </style>
 </head>
 <body>
@@ -179,17 +182,17 @@
         <a href="insurance.html">Cyber insurance</a>
         <a href="tools.html">Free tools</a>
         <a href="#playbooks">Playbooks</a>
-        <a class="btn small" href="#contact">Book a consult</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
+    <p class="pause-note" role="note">I'm not taking clients at this time.</p>
     <div class="hero-grid">
       <div>
         <div class="eyebrow">vCISO &middot; Security Consultant &middot; Incident Response Advisor</div>
         <h1>Security leadership for <em>the infrastructure you run on.</em></h1>
         <p class="lead">I've worked inside voice and cellular networks, data centers and cloud, energy utilities, healthcare, manufacturing plants and K-12 schools. I help organizations without a full-time CISO find the risks that could actually hurt them, prioritize what matters, and build a security program that holds up under an audit, an incident, or a board question.</p>
         <div class="btn-row">
-          <a class="btn" href="#contact">Book a 30-minute consult &rarr;</a>
-          <a class="btn ghost" href="rc.html">Take the free Readiness Check</a>
+          <a class="btn" href="rc.html">Take the free Readiness Check</a>
         </div>
       </div>
       <aside class="cred">
@@ -198,7 +201,7 @@
           <dt>Credential</dt><dd>CISSP &mdash; Certified Information Systems Security Professional</dd>
           <dt>Experience</dt><dd>10+ years, director- and manager-level security leadership</dd>
           <dt>Member</dt><dd>InfraGard</dd>
-          <dt>Availability</dt><dd>Remote &middot; On-site available &middot; Based in Goodyear, AZ</dd>
+          <dt>Availability</dt><dd>Not taking new clients &middot; Based in Goodyear, AZ</dd>
         </dl>
       </aside>
     </div>
@@ -250,7 +253,7 @@
       <div>
         <div class="eyebrow">Free &middot; 10 minutes &middot; For small offices</div>
         <h3 id="small-title">Too small for a vCISO?</h3>
-        <p>Church offices, nonprofits, HOA boards and businesses with a handful of people: take the Small Office Security Checkup. Twenty plain questions, a score, a fix list and a one-page report. Then build a Small Office Security Playbook for $149, or call me.</p>
+        <p>Church offices, nonprofits, HOA boards and businesses with a handful of people: take the Small Office Security Checkup. Twenty plain questions, a score, a fix list and a one-page report. Then build a Small Office Security Playbook for $149.</p>
       </div>
       <a class="btn ghost" href="https://business.familysecurityplaybook.com/checkup">Take the office checkup &rarr;</a>
     </div>
@@ -289,9 +292,8 @@
   <section id="engagements">
     <div class="wrap">
       <h2 class="section-title">Ways to work together</h2>
-      <p class="section-sub">Every engagement starts with a free 30-minute conversation.</p>
+      <p class="section-sub">I'm not taking clients at this time.</p>
       <ol class="how-steps">
-        <li><b>Free call.</b> 30 minutes on one question: what's the security risk that worries you most right now? Then whether I'm the right fit.</li>
         <li><b>Written scope.</b> A short statement of work under one services agreement, with clear scope and pricing and no surprises.</li>
         <li><b>Kickoff.</b> We start on a date that works for your team, and you always know what's next.</li>
       </ol>
@@ -302,21 +304,18 @@
           <div class="package-name">Essentials</div>
           <div class="package-price">$3,000<span> / mo</span></div>
           <ul class="package-features"><li>A named security lead you can call or email any business day</li><li>Security strategy &amp; roadmap guidance</li><li>Policy guidance</li><li>Monthly check-in call</li></ul>
-          <a class="btn ghost" href="#contact">Start with Essentials</a>
         </div>
         <div class="package-card featured">
           <div class="package-tag">Most common</div>
           <div class="package-name">Standard</div>
           <div class="package-price">$5,500<span> / mo</span></div>
           <ul class="package-features"><li>Everything in Essentials</li><li>Customer questionnaires and vendor reviews handled with you</li><li>Quarterly executive reporting support</li><li>Annual tabletop exercise</li></ul>
-          <a class="btn" href="#contact">Talk about Standard</a>
         </div>
         <div class="package-card">
           <div class="package-tag">Retainer</div>
           <div class="package-name">Plus</div>
           <div class="package-price">$8,500<span> / mo</span></div>
           <ul class="package-features"><li>Everything in Standard</li><li>Your security leader in leadership meetings</li><li>Compliance or OT/ICS program guidance</li><li>Board reporting preparation</li></ul>
-          <a class="btn ghost" href="#contact">Talk about Plus</a>
         </div>
       </div>
       <div class="row-label">Assessments</div>
@@ -327,7 +326,6 @@
           <div class="package-price">$7,500–$10,000<span></span></div>
           <div class="package-fw">CISA CPGs or CIS Controls IG1</div>
           <p class="package-desc">Scored against a focused set of high-impact IT and OT practices, with gaps ranked and a 90-day action plan. Best for small and mid-sized businesses and manufacturers getting started.</p>
-          <a class="btn ghost" href="#contact">Start with a baseline</a>
         </div>
         <div class="package-card featured">
           <div class="package-tag">6–8 weeks</div>
@@ -335,7 +333,6 @@
           <div class="package-price">from $22,500<span></span></div>
           <div class="package-fw">NIST CSF 2.0 · SP 800-30 risk ratings</div>
           <p class="package-desc">Full current- and target-state profiles across all six CSF functions, rated risks, and a 12-month roadmap with a leadership readout. Best for regulated, audited, or board-reporting organizations.</p>
-          <a class="btn" href="#contact">Scope a NIST assessment</a>
         </div>
       </div>
       <div class="row-label">On-demand</div>
@@ -345,14 +342,12 @@
           <div class="package-name">Advisory Hours</div>
           <div class="package-price">$325<span> / hr</span></div>
           <p class="package-desc">A senior second opinion for a decision, architecture review, or board presentation. Or pre-buy a 10-hour block for $3,000.</p>
-          <a class="btn ghost" href="#contact">Book advisory time</a>
         </div>
         <div class="package-card">
           <div class="package-tag">Live IR advisory</div>
           <div class="package-name">Active Incident</div>
           <div class="package-price">$400<span> / hr</span></div>
           <p class="package-desc">Guidance through containment, coordination, and your next steps to remediate during a live incident. Business hours, with best-effort support after hours.</p>
-          <a class="btn ghost" href="#contact">Get incident help</a>
         </div>
       </div>
       <p class="samples"><b>See the kind of documents you'll get:</b> <a href="https://familysecurityplaybook.com/examples">sample playbooks and a sample recovery report</a>, made with a made-up office and family.</p>
@@ -431,35 +426,15 @@
 
 <footer id="contact" class="site-footer-full">
   <div class="wrap">
-    <div class="contact-grid">
+    <div>
       <div>
-        <h2>Start with a 30-minute conversation.</h2>
-        <p class="lead-f">Tell me what's driving the question: a customer, an audit, an incident, or a feeling that nobody's minding the store. I'll tell you honestly whether I'm the right fit.</p>
-        <p class="urgent"><b>Active incident?</b> Email <a href="mailto:jeff@jcady.org?subject=URGENT%20-%20Active%20incident">jeff@jcady.org</a> with &ldquo;URGENT&rdquo; in the subject line. Business hours, with best-effort response after hours. Contact your cyber insurer and legal counsel too. While you wait, start a record of what happened and when with the free <a href="https://familysecurityplaybook.com/help-now/record.html">Write down what happened</a> sheet. If your IT team is working it, they can keep a timestamped log of entries, actions and notifications with the free <a href="incident-timeline.html">Incident Timeline</a>.</p>
+        <h2>Contact</h2>
+        <p class="lead-f">I'm not taking clients at this time.</p>
+        <p class="urgent"><b>Active incident?</b> Contact your cyber insurer and legal counsel. While you wait, start a record of what happened and when with the free <a href="https://familysecurityplaybook.com/help-now/record.html">Write down what happened</a> sheet. If your IT team is working it, they can keep a timestamped log of entries, actions and notifications with the free <a href="incident-timeline.html">Incident Timeline</a>.</p>
         <div class="social-links">
           <a href="mailto:jeff@jcady.org">jeff@jcady.org</a>
           <a href="https://www.linkedin.com/in/jeffreycady/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
-      </div>
-      <div>
-        <div id="formStatus" class="form-status" hidden>Thanks &mdash; that's sent. I'll get back to you within one business day.</div>
-        <!-- HubSpot form: submissions create the contact in the CRM. -->
-        <div id="hsWrap">
-          <script src="https://js-na2.hsforms.net/forms/embed/247579077.js" defer></script>
-          <div class="hs-form-frame" data-region="na2" data-form-id="0956b6e6-23d8-4293-8650-5608906701bb" data-portal-id="247579077"></div>
-        </div>
-        <!-- Fallback: shown only if the HubSpot form is blocked (ad or tracker blockers) or fails to load. -->
-        <form id="inquiryForm" class="inquiry-form" action="https://formspree.io/f/xyezjada" method="POST" hidden>
-          <div class="field"><label for="inq-name">Name</label><input type="text" id="inq-name" name="name" required autocomplete="name"></div>
-          <div class="field"><label for="inq-company">Company</label><input type="text" id="inq-company" name="company" autocomplete="organization"></div>
-          <div class="field full"><label for="inq-email">Work email</label><input type="email" id="inq-email" name="email" required autocomplete="email"></div>
-          <div class="field full"><label for="inq-message">What's the security risk that worries you most right now?</label><textarea id="inq-message" name="message" required placeholder="A customer questionnaire, an upcoming audit, an incident, or something else."></textarea></div>
-          <!-- Spam trap: real visitors never fill this in; bots often do. -->
-          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-          <input type="hidden" name="_subject" value="New security inquiry — security.jcady.org">
-          <input type="hidden" name="_next" id="inq-next" value="">
-          <button type="submit" class="btn">Request a consult &rarr;</button>
-        </form>
       </div>
     </div>
     <div class="footer-bottom">
@@ -473,27 +448,6 @@
   document.querySelectorAll('.ring[data-ring]').forEach(el=>{
     if (window.waypointIcon) el.innerHTML = waypointIcon(el.dataset.ring, 44);
   });
-  const nextField = document.getElementById('inq-next');
-  if (nextField) nextField.value = window.location.origin + window.location.pathname + '?sent=true#contact';
-  // If the HubSpot form has not rendered after 4 seconds, show the built-in form instead.
-  const hsWrap = document.getElementById('hsWrap');
-  const fallbackForm = document.getElementById('inquiryForm');
-  const sent = window.location.search.includes('sent=true');
-  if (hsWrap && fallbackForm && !sent) {
-    setTimeout(function () {
-      const frame = hsWrap.querySelector('.hs-form-frame');
-      const rendered = frame && (frame.querySelector('iframe, form') || frame.offsetHeight > 40);
-      if (!rendered) { hsWrap.hidden = true; fallbackForm.hidden = false; }
-    }, 4000);
-  }
-  if (sent && hsWrap) hsWrap.hidden = true;
-  if (window.location.search.includes('sent=true')) {
-    const status = document.getElementById('formStatus');
-    if (status) status.hidden = false;
-    const form = document.getElementById('inquiryForm');
-    if (form) form.hidden = true;
-    history.replaceState(null, '', window.location.pathname + '#contact');
-  }
 </script>
 
 <script data-goatcounter="https://jcady.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
