@@ -145,7 +145,7 @@
   .pb-col .btn{margin-top:auto;}
   @media (max-width:760px){.pb-grid{grid-template-columns:1fr;}}
   /* ---------- HOW IT WORKS ---------- */
-  .how-steps{list-style:none;counter-reset:s;padding:0;margin:18px 0 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .how-steps{list-style:none;counter-reset:s;padding:0;margin:18px 0 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;}
   .how-steps li{counter-increment:s;background:var(--paper-2);border:1px solid var(--line-soft);border-radius:var(--radius-md);padding:18px 18px 16px;font-size:15px;color:var(--ink-soft);}
   .how-steps li::before{content:counter(s,decimal-leading-zero);display:block;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent);margin-bottom:6px;}
   .how-steps b{color:var(--ink);}
@@ -253,7 +253,7 @@
       <div>
         <div class="eyebrow">Free &middot; 10 minutes &middot; For small offices</div>
         <h3 id="small-title">Too small for a vCISO?</h3>
-        <p>Church offices, nonprofits, HOA boards and businesses with a handful of people: take the Small Office Security Checkup. Twenty plain questions, a score, a fix list and a one-page report. Then build a Small Office Security Playbook for $149, or call me.</p>
+        <p>Church offices, nonprofits, HOA boards and businesses with a handful of people: take the Small Office Security Checkup. Twenty plain questions, a score, a fix list and a one-page report. Then build a Small Office Security Playbook for $149.</p>
       </div>
       <a class="btn ghost" href="https://business.familysecurityplaybook.com/checkup">Take the office checkup &rarr;</a>
     </div>
@@ -294,7 +294,6 @@
       <h2 class="section-title">Ways to work together</h2>
       <p class="section-sub">My vCISO and security consulting work is on pause, and I'm not taking new clients for it right now.</p>
       <ol class="how-steps">
-        <li><b>Free call.</b> 30 minutes on one question: what's the security risk that worries you most right now? Then whether I'm the right fit.</li>
         <li><b>Written scope.</b> A short statement of work under one services agreement, with clear scope and pricing and no surprises.</li>
         <li><b>Kickoff.</b> We start on a date that works for your team, and you always know what's next.</li>
       </ol>
