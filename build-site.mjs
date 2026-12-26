@@ -31,6 +31,7 @@ const TYPES = /\.(html|css|svg|png|jpe?g|webp|ico|txt|xml|pdf|woff2?)$/;
 const ALSO = new Set(['theme.js']);
 const SKIP_DIRS = new Set(['dist', 'docs', 'node_modules']);
 
+// Everything of an allowed type is published, wherever it is. Put nothing private in this repository: it is public anyway.
 const files = [];
 (function walk(dir) {
   for (const e of readdirSync(dir || '.', { withFileTypes: true })) {
@@ -46,6 +47,7 @@ for (const f of files) { mkdirSync(dirname(join('dist', f)), { recursive: true }
 
 // ---- Read the pages ----
 const sha = (s) => `'sha256-${createHash('sha256').update(s, 'utf8').digest('base64')}'`;
+// Collects what the security policy must allow, and links to local files that don't exist.
 const inline = new Set(), handlers = new Set(), cdn = new Set(), missing = [];
 let hubspot = [];
 const pages = files.filter((f) => f.endsWith('.html'));
@@ -113,6 +115,7 @@ const long = out.split('\n').find((l) => l.length > 2000);
 if (long) { console.error('A header line is over the 2,000 characters Cloudflare allows.'); process.exit(1); }
 writeFileSync('dist/_headers', out);
 
+// To try a change to the policy without breaking the site, build with CSP_TEST=1 and look at the box on each page.
 // ---- Addresses: / and the short form of each page (/framework) ----
 const clean = pages.filter((p) => p !== '404.html');
 writeFileSync('dist/_redirects', [

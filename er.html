@@ -134,6 +134,8 @@
 </head>
 <body>
 
+<!-- Help for older adults after a hack or scam. It has its own large, simple look (the e- classes above), on top of the
+     shared theme. This service stays open while other new clients are on pause. -->
 <header class="e-hero" id="top">
   <div class="wrap">
     <div class="e-top">
@@ -414,6 +416,9 @@
 
 </main>
 
+<!-- The call-back form. It goes to Formspree, which mails it to Jeff; the address in "action" decides where it lands, so a
+     wrong one loses requests without any error. "_gotcha" is a hidden box that only robots fill in, and Formspree drops
+     those. -->
 <section class="e-cta" id="talk">
   <div class="wrap">
     <h2>Let's get you secure again</h2>
@@ -459,6 +464,7 @@
 
 <script>
 (function () {
+  // Sends the form without leaving the page. If it fails, the visitor is told to call instead, and what they typed stays.
   var form = document.getElementById('askForm'), err = document.getElementById('askErr'), btn = document.getElementById('askSend');
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
