@@ -133,6 +133,10 @@ footer.foot .mono{font-family:'IBM Plex Mono',monospace;font-size:12px}
 </style>
 </head>
 <body>
+<!-- A thin wrapper: this page has only the header, the frame and the footer. The tool itself lives in the toolkit and is
+     served by www.mansiosec.com, so its questions and wording are changed there. The five wrapper pages (rc,
+     insurance-check, incident-timeline, office-checkup, office-drill) are alike: change the header or footer in all of
+     them, and in tools.html. -->
 <header class="bar"><div class="wrap">
   <a class="brand" href="index.html"><img class="mark" src="cairn.svg" alt="" width="34" height="34"><b>Jeff <em>Cady</em></b><span>Security</span></a>
   <nav aria-label="Main"><a href="tools.html">Free tools</a><a href="index.html#services">Services</a><a href="insurance.html">Cyber insurance</a><a href="index.html#contact">Contact</a></nav>
@@ -147,6 +151,7 @@ footer.foot .mono{font-family:'IBM Plex Mono',monospace;font-size:12px}
   <p class="mono" style="margin:0">© 2026 JCady LLC · <a href="https://security.jcady.org/">security.jcady.org</a> · <a href="insurance.html">Cyber insurance readiness</a> · <a href="https://familysecurityplaybook.com/">Family Security Playbook</a> · <a href="https://business.familysecurityplaybook.com/">Playbooks for businesses and organizations</a> · <a href="mailto:jeff@jcady.org">jeff@jcady.org</a></p>
 </div></footer>
 
+<!-- Makes the frame as tall as the tool inside it. Without it the tool still works, in a frame of fixed height. -->
 <script src="https://www.mansiosec.com/embed.js" async></script>
 <script data-goatcounter="https://jcady.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

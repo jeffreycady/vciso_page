@@ -170,6 +170,9 @@
 </head>
 <body>
 
+<!-- The home page, from top to bottom: who it is for, where Jeff has worked, the free checks, how the work goes, services,
+     ways to work together, about, and links to cyber insurance, help after a scam and the playbooks.
+     "Not taking clients" is said in the text of this page, insurance.html and llms.txt. README.md says how to take it back. -->
 <header class="hero" id="top">
   <div class="wrap">
     <div class="topbar">
@@ -289,6 +292,7 @@
     </div>
   </section>
 
+  <!-- There are no booking buttons or forms here on purpose while new clients are on pause. -->
   <section id="engagements">
     <div class="wrap">
       <h2 class="section-title">Ways to work together</h2>
@@ -424,6 +428,7 @@
 
 </main>
 
+<!-- The footer is copied by hand in index.html and insurance.html, so change both. -->
 <footer id="contact" class="site-footer-full">
   <div class="wrap">
     <div>
@@ -445,6 +450,7 @@
 </footer>
 
 <script>
+  // Draws the ring icons. waypointIcon() comes from www.jcady.org/theme.js; if that can't load, the page works without them.
   document.querySelectorAll('.ring[data-ring]').forEach(el=>{
     if (window.waypointIcon) el.innerHTML = waypointIcon(el.dataset.ring, 44);
   });
